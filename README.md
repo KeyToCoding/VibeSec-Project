@@ -4,14 +4,13 @@
 
 **Next-Generation AI Code Security Scanner, Real-Time Supply Chain Defense & Automated Vulnerability Remediation**
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Ollama](https://img.shields.io/badge/Ollama-qwen2.5--coder-000000?logo=ollama&logoColor=white)](https://ollama.com/)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-API-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 *Developed by **Kartikey Vishwakarma** as a Major Project at **NIELIT Gorakhpur** under the **Information Security Education and Awareness (ISEA Phase 3)** initiative.*
 
@@ -27,7 +26,7 @@
 - [System Architecture & Data Flow](#-system-architecture--data-flow)
 - [Engineering Highlights & Technical Skills](#-engineering-highlights--technical-skills)
 - [Feature Walkthrough](#-feature-walkthrough)
-- [Local Installation & Setup (Windows)](#-local-installation--setup-windows)
+- [Local Installation & Setup](#-local-installation--setup)
 - [Environment Configuration](#-environment-configuration)
 - [Testing & Quality Assurance](#-testing--quality-assurance)
 - [Deployment Architecture](#-deployment-architecture)
@@ -104,7 +103,7 @@ Audit history is tracked in a browser ledger isolated by cryptographic HMAC sess
 | **Contextual AI Chatbot** | Interactive security assistant with automated vulnerability context handoff for tailored explanations and exploit walk-throughs. |
 | **OWASP & CWE Mapping** | Automatically tags each finding with relevant OWASP Top 10 (2021) categories and CVE/CWE reference identifiers. |
 | **Cryptographic Session Isolation**| Enforces HMAC SHA-256 session tokens to guarantee that audit history and uploaded files remain strictly isolated per session. |
-| **Dual AI Provider Architecture** | Runs 100% locally and privately with **Ollama** (`qwen2.5-coder:7b`) for offline development, or scales with **Google Gemini API** (`gemini-1.5-flash`) for cloud production. |
+| **Dual AI Provider Architecture** | Runs 100% locally and privately with **Ollama** (`qwen2.5-coder:7b`) for offline development, or scales with **Google Gemini API** (with a model available to your Gemini API account) for cloud production. |
 
 ---
 
@@ -114,7 +113,7 @@ VibeSec follows a decoupled, three-tier architecture designed for defense-in-dep
 
 ```mermaid
 graph TD
-    User["👤 Developer / Auditor"] -->|Browser HTTPS| Frontend["🖥️ Client Tier: React 18 + Vite SPA<br/>• BugCrowd-inspired Dark Aesthetic<br/>• Risk Score Gauge & Severity Charts<br/>• Local History Ledger & Session Storage"]
+    User["👤 Developer / Auditor"] -->|Browser HTTPS| Frontend["🖥️ Client Tier: React 19 + Vite SPA<br/>• BugCrowd-inspired Dark Aesthetic<br/>• Risk Score Gauge & Severity Charts<br/>• Local History Ledger & Session Storage"]
 
     subgraph Gateway Tier
         Frontend -->|REST / Multipart with X-Session-Token| Gateway["⚡ Express API Gateway (Node.js / TypeScript)<br/>• Session HMAC Validation & History Isolation<br/>• Rate Limiting & SSRF URL Verification<br/>• 100MB File Upload Sandbox & Path Traversal Guards"]
@@ -134,7 +133,7 @@ graph TD
         FastAPI --> Chatbot["💬 SecurityBot Assistant<br/>• Context-Aware Exploit Reasoning<br/>• OWASP Top 10 Advisory"]
         
         Remediate --> LLMLocal["🦙 Ollama Engine (Local Dev)<br/>qwen2.5-coder:7b (Offline)"]
-        Remediate -.-> LLMCloud["☁️ Google Gemini API (Cloud)<br/>gemini-1.5-flash (Production)"]
+        Remediate -.-> LLMCloud["☁️ Google Gemini API (Cloud)<br/>Configured Gemini model"]
         Chatbot --> LLMLocal
         Chatbot -.-> LLMCloud
     end
@@ -158,7 +157,7 @@ graph TD
 This project demonstrates core competencies across multiple engineering domains:
 
 ### 1. Software Engineering & Systems Design
-- **Modern Full-Stack Stack**: React 18 with Vite, TypeScript, TailwindCSS, Node.js Express Gateway, and Python FastAPI.
+- **Modern Full-Stack Stack**: React 19 with Vite, TypeScript, TailwindCSS, Node.js Express Gateway, and Python FastAPI.
 - **Resilient Architectural Decoupling**: Express handles perimeter traffic and file ingestion; FastAPI handles compute-intensive analysis; static and AI engines operate independently.
 - **Non-Blocking Concurrency**: Uses Python `asyncio` to execute static heuristics, package registry HTTP lookups, and AI model queries in parallel.
 
@@ -208,71 +207,62 @@ This project demonstrates core competencies across multiple engineering domains:
 
 ---
 
-## 💻 Local Installation & Setup (Windows)
+## 💻 Local Installation & Setup
+
+Clone the default branch or [download the ZIP](https://github.com/KeyToCoding/VibeSec-Project/archive/refs/heads/vibesec-deployment-ready.zip) and open the extracted project folder.
+
+```sh
+git clone --branch vibesec-deployment-ready https://github.com/KeyToCoding/VibeSec-Project.git
+cd VibeSec-Project
+```
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **Python**: v3.10 or higher
-- **Git**
-- **Ollama** *(Optional for local AI)*: [Download Ollama](https://ollama.com/) and pull the coder model:
-  ```powershell
-  ollama pull qwen2.5-coder:7b
-  ```
 
----
+- **Node.js 24 LTS** with npm (recommended). The locked Vite dependencies require Node `^20.19.0 || >=22.12.0`.
+- **Python** with pip and venv. The Linux setup was checked with Python 3.12.
+- **Git** on PATH, including when starting from the ZIP.
+- **Ollama** is optional for basic startup. For local AI Fix & Verify and chat, [install and start Ollama](https://ollama.com/) and run `ollama pull qwen2.5-coder:7b`.
 
-### Method A: Automated Start (Recommended for Windows)
+Use the local defaults for a first run. The example environment files contain production settings.
 
-The repository provides PowerShell management scripts that handle environment setup, health checks, and process management.
+### Linux or WSL
+
+In a terminal at the project root, install the backend dependencies and keep the backend running:
+
+```sh
+cd vibesec/backend
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Open a second terminal at the project root:
+
+```sh
+npm ci
+node --import tsx server.ts
+```
+
+### Windows PowerShell
+
+For a first run, use WSL if the pinned Semgrep package fails on native Windows. The pinned release does not publish a Windows-specific wheel.
+
+For native Windows, install the dependencies from the project root before invoking the start script:
 
 ```powershell
-# 1. Clone the repository
-git clone https://github.com/KeyToCoding/VibeSec-Project.git
-cd VibeSec-Project
-
-# 2. Start all services (FastAPI Backend + Node/Vite Gateway)
+python -m venv vibesec\backend\.venv
+.\vibesec\backend\.venv\Scripts\python.exe -m pip install -r vibesec\backend\requirements.txt
+npm ci
 .\scripts\Start-VibeSec.ps1
-
-# To gracefully stop all background services when finished:
-.\scripts\Stop-VibeSec.ps1
 ```
 
-Once started, the services are accessible at:
-- **Frontend Application**: `http://localhost:3000`
-- **FastAPI Backend API**: `http://127.0.0.1:8000`
-- **Interactive Swagger Docs**: `http://127.0.0.1:8000/docs`
-- **Backend Health Check**: `http://127.0.0.1:8000/api/health`
+Use PowerShell 7 for the management scripts. To stop those services, run `.\scripts\Stop-VibeSec.ps1`.
 
----
+### Confirm startup
 
-### Method B: Manual Step-by-Step Setup
-
-#### 1. Backend Setup (FastAPI)
-```powershell
-cd vibesec\backend
-
-# Create and activate virtual environment
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# Install Python dependencies
-pip install -r requirements.txt
-
-# Start FastAPI server
-uvicorn main:app --host 127.0.0.1 --port 8000
-```
-
-#### 2. Frontend Setup (Express Gateway + Vite)
-In a separate terminal window at the project root:
-```powershell
-# Install Node dependencies
-npm install
-
-# Start Express gateway & Vite dev server
-npm run dev
-```
-
-Visit `http://localhost:3000` in your browser.
+- **Application**: `http://localhost:3000`
+- **Backend health**: `http://127.0.0.1:8000/api/health`
+- **Backend API docs**: `http://127.0.0.1:8000/docs`
 
 ---
 
@@ -285,14 +275,14 @@ Configuration templates are provided in `.env.example` and `vibesec/backend/.env
 | Variable | Scope | Default / Example | Purpose |
 | :--- | :--- | :--- | :--- |
 | `PORT` | Gateway | `3000` | Port for the Express gateway & Vite server |
-| `FASTAPI_BACKEND_URL` | Gateway | `http://127.0.0.1:8000` | Target URL for the internal FastAPI backend |
+| `FASTAPI_URL` | Gateway | `http://127.0.0.1:8000` | Target URL for the internal FastAPI backend |
 | `FASTAPI_INTERNAL_TOKEN`| Gateway/Backend | *(32-char hex string)* | Shared internal token for reverse proxy security |
 | `SESSION_SECRET` | Gateway/Backend | *(32-char hex string)* | Shared HMAC secret for session authentication |
 | `AI_PROVIDER` | Backend | `ollama` (dev) / `gemini` (prod) | Active AI inference engine |
-| `OLLAMA_BASE_URL` | Backend | `http://127.0.0.1:11434` | Endpoint for local Ollama service |
+| `OLLAMA_URL` | Backend | `http://127.0.0.1:11434` | Endpoint for local Ollama service |
 | `OLLAMA_MODEL` | Backend | `qwen2.5-coder:7b` | Primary local LLM for code remediation |
 | `GEMINI_API_KEY` | Backend | *(optional in dev)* | Google Gemini API key for cloud inference |
-| `GEMINI_MODEL` | Backend | `gemini-1.5-flash` | Cloud AI model identifier |
+| `GEMINI_MODEL` | Backend | Set explicitly | Choose a model available to your Gemini API account |
 | `MONGODB_URI` | Backend | *(optional)* | MongoDB connection string (falls back to in-memory) |
 
 ---
