@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor Developer
+  participant UI as React interface
+  participant Gateway as Express gateway
+  participant API as FastAPI
+  participant Static as Semgrep / native rules
+  participant LLM as Configured AI provider
+  participant Registry as npm / PyPI
+
+  Developer->>UI: Select language and submit source code
+  UI->>Gateway: Code, language and filename
+  Gateway->>Gateway: Validate request and apply route controls
+  Gateway->>API: Forward validated scan request
+  API->>Static: Run deterministic code checks
+  Static-->>API: Candidate findings
+  par Finding analysis, when configured
+    API->>LLM: Analyze candidate finding context
+    LLM-->>API: Analysis response
+  and Package-name verification, when applicable
+    API->>Registry: Query matching public registry
+    Registry-->>API: Package lookup response
+  end
+  API-->>Gateway: Scan report
+  Gateway-->>UI: Findings, summary and scan metadata
+  UI-->>Developer: Render report for review

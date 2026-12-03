@@ -1,0 +1,34 @@
+flowchart TD
+  Input["Source imports or package.json dependencies"]
+  Extract["Extract candidate dependency names"]
+  Classify{"Determine supported ecosystem"}
+  PyPI["Query public PyPI registry"]
+  Npm["Query public npm registry"]
+  Found{"Registry lookup result"}
+  Existing["Name resolves in registry"]
+  Missing["Name not found: report suspicious / possibly hallucinated dependency"]
+  Network["Lookup unavailable: do not claim name is nonexistent"]
+  Review["Developer reviews package identity and provenance"]
+  Caveat["Existence is not a safety, malware or vulnerability assessment"]
+
+  Input --> Extract --> Classify
+  Classify -->|"Python"| PyPI
+  Classify -->|"JavaScript / TypeScript"| Npm
+  PyPI --> Found
+  Npm --> Found
+  Found -->|"Found"| Existing
+  Found -->|"Not found"| Missing
+  Found -->|"Network failure"| Network
+  Existing --> Review
+  Missing --> Review
+  Network --> Review
+  Review --> Caveat
+
+  classDef process fill:#134e4a,stroke:#2dd4bf,color:#f0fdfa
+  classDef decision fill:#78350f,stroke:#f59e0b,color:#fffbeb
+  classDef external fill:#374151,stroke:#9ca3af,color:#f9fafb
+  classDef caveat fill:#4c1d95,stroke:#a78bfa,color:#f5f3ff
+  class Input,Extract,Existing,Missing,Network,Review process
+  class Classify,Found decision
+  class PyPI,Npm external
+  class Caveat caveat

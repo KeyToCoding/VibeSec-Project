@@ -1,0 +1,90 @@
+flowchart TB
+  subgraph U["USER LAYER"]
+    Dev["Developer"]
+    Analyst["Security analyst"]
+    Auditor["Software auditor"]
+  end
+
+  subgraph FE["FRONTEND · React + TypeScript + Vite"]
+    UI["Security dashboard · scanner · findings"]
+    FixUI["AI Fix & Verify"]
+    ChatUI["Contextual security assistant"]
+    HistUI["Scan history"]
+    UI --> FixUI
+    UI --> ChatUI
+    UI --> HistUI
+  end
+
+  subgraph GW["API GATEWAY · Node.js + Express"]
+    Gateway["REST routes · request validation · rate limits"]
+    SessionGW["HMAC session validation"]
+    Upload["Upload controls · URL checks"]
+    InternalAuth["Optional internal-token header"]
+    Gateway --> SessionGW
+    Gateway --> Upload
+    Gateway --> InternalAuth
+  end
+
+  subgraph BE["ANALYSIS SERVICE · Python + FastAPI"]
+    API["Async scan and API orchestration"]
+    SAST["Semgrep · AST · native patterns"]
+    Pkg["Package/import detection"]
+    URL["URL and script inspection"]
+    Repo["Public repository inspection"]
+    Verify["Patch syntax and scanner recheck"]
+    API --> SAST
+    API --> Pkg
+    API --> URL
+    API --> Repo
+    API --> Verify
+  end
+
+  subgraph AI["AI INTELLIGENCE · OPTIONAL PROVIDERS"]
+    LLM["Finding analysis · patch proposal · assistant"]
+    Ollama["Ollama · local or configured endpoint"]
+    Gemini["Google Gemini · optional"]
+    Groq["Groq · optional fallback when configured"]
+    LLM --> Ollama
+    LLM -. configured .-> Gemini
+    LLM -. configured .-> Groq
+  end
+
+  subgraph DATA["PERSISTENCE"]
+    Mongo["MongoDB · optional"]
+    Memory["In-memory fallback"]
+    Browser["Browser localStorage fallback"]
+  end
+
+  subgraph EXT["EXTERNAL SERVICES · OUTSIDE APPLICATION TRUST BOUNDARY"]
+    Registries["npm registry · PyPI"]
+    GitHub["GitHub public API / archives"]
+    Targets["User-selected public URL targets"]
+  end
+
+  Dev --> FE
+  Analyst --> FE
+  Auditor --> FE
+  FE -->|"REST / JSON / multipart"| Gateway
+  Gateway -->|"Internal REST request"| API
+  API --> LLM
+  Pkg --> Registries
+  Repo --> GitHub
+  URL --> Targets
+  API --> Mongo
+  Mongo -. unavailable / unconfigured .-> Memory
+  HistUI -. local fallback .-> Browser
+
+  classDef users fill:#334155,stroke:#94a3b8,color:#f8fafc
+  classDef frontend fill:#1e3a8a,stroke:#60a5fa,color:#eff6ff
+  classDef gateway fill:#78350f,stroke:#f59e0b,color:#fffbeb
+  classDef backend fill:#134e4a,stroke:#2dd4bf,color:#f0fdfa
+  classDef ai fill:#4c1d95,stroke:#a78bfa,color:#f5f3ff
+  classDef data fill:#14532d,stroke:#4ade80,color:#f0fdf4
+  classDef external fill:#374151,stroke:#9ca3af,color:#f9fafb
+  class Dev,Analyst,Auditor users
+  class UI,FixUI,ChatUI,HistUI frontend
+  class Gateway,SessionGW,Upload,InternalAuth gateway
+  class API,SAST,Pkg,URL,Repo,Verify backend
+  class LLM,Ollama,Gemini,Groq ai
+  class Mongo,Memory,Browser data
+  class Registries,GitHub,Targets external

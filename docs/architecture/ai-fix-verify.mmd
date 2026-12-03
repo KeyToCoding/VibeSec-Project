@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor Developer
+  participant UI as React interface
+  participant Gateway as Express gateway
+  participant API as FastAPI
+  participant Model as Configured AI provider
+  participant Scanner as Syntax and static checks
+
+  Developer->>UI: Select a finding and request a patch
+  UI->>Gateway: Finding context and selected code
+  Gateway->>API: Authenticated remediation request
+  API->>Model: Ask for a scoped remediation proposal
+  Model-->>API: Proposed code and explanation
+  API-->>UI: Candidate patch and diff
+  UI-->>Developer: Review proposal and diff
+  Developer->>UI: Explicitly approve verification
+  UI->>Gateway: Original code, candidate code, approval
+  Gateway->>API: Verify patch request
+  API->>Scanner: Syntax check and rerun available rules
+  Scanner-->>API: Before/after findings
+  API-->>UI: Verification state, remaining findings and diff
+  UI-->>Developer: Review results and decide whether to use the patch

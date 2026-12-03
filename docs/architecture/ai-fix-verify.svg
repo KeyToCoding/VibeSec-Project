@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" role="img" aria-labelledby="title desc">
+  <title id="title">AI Fix and Verify sequence</title>
+  <desc id="desc">Developer reviews an AI-generated patch, explicitly approves verification, and the backend runs syntax and static checks without executing the patch.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e2e8f0}.title{font-size:26px;font-weight:700;fill:#f8fafc}.sub{font-size:14px;fill:#94a3b8}.actor{font-size:15px;font-weight:700}.msg{font-size:13px;fill:#cbd5e1}.line{stroke:#64748b;stroke-width:2;stroke-dasharray:6 6}.call{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}.back{stroke:#a78bfa;stroke-width:2;stroke-dasharray:7 5;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1280" height="920" rx="18" fill="#0b1020"/>
+  <text x="48" y="50" class="title">AI Fix &amp; Verify · Review Before Use</text>
+  <text x="48" y="76" class="sub">The model proposes a patch; explicit approval starts rechecking. The candidate code is not executed or written to project files.</text>
+  <g>
+    <rect x="55" y="106" width="180" height="62" rx="11" fill="#334155" stroke="#94a3b8"/><text x="145" y="143" text-anchor="middle" class="actor">Developer</text>
+    <rect x="285" y="106" width="180" height="62" rx="11" fill="#1e3a8a" stroke="#60a5fa"/><text x="375" y="143" text-anchor="middle" class="actor">React UI</text>
+    <rect x="515" y="106" width="180" height="62" rx="11" fill="#78350f" stroke="#f59e0b"/><text x="605" y="143" text-anchor="middle" class="actor">Express</text>
+    <rect x="745" y="106" width="180" height="62" rx="11" fill="#134e4a" stroke="#2dd4bf"/><text x="835" y="143" text-anchor="middle" class="actor">FastAPI</text>
+    <rect x="975" y="106" width="250" height="62" rx="11" fill="#4c1d95" stroke="#a78bfa"/><text x="1100" y="134" text-anchor="middle" class="actor">Model + rule checks</text><text x="1100" y="154" text-anchor="middle" class="msg">separate operations</text>
+  </g>
+  <path d="M145 168 V895 M375 168 V895 M605 168 V895 M835 168 V895 M1100 168 V895" class="line"/>
+
+  <path d="M145 215 H375" class="call"/><text x="260" y="203" text-anchor="middle" class="msg">1 · Select finding; request patch</text>
+  <path d="M375 270 H605" class="call"/><text x="490" y="258" text-anchor="middle" class="msg">2 · Send finding context + code</text>
+  <path d="M605 325 H835" class="call"/><text x="720" y="313" text-anchor="middle" class="msg">3 · Propose-patch request</text>
+  <path d="M835 380 H1100" class="call"/><text x="967" y="368" text-anchor="middle" class="msg">4 · Scoped remediation prompt</text>
+  <path d="M1100 435 H835" class="back"/><text x="967" y="423" text-anchor="middle" class="msg">5 · Candidate code + explanation</text>
+  <path d="M835 490 H375" class="back"/><text x="605" y="478" text-anchor="middle" class="msg">6 · Return candidate diff</text>
+  <path d="M375 545 H145" class="back"/><text x="260" y="533" text-anchor="middle" class="msg">7 · Developer reviews proposal</text>
+  <rect x="60" y="574" width="405" height="54" rx="10" fill="#20170e" stroke="#f59e0b"/><text x="262" y="607" text-anchor="middle" class="msg">Human review boundary · no automatic file edit</text>
+  <path d="M145 658 H375" class="call"/><text x="260" y="646" text-anchor="middle" class="msg">8 · Explicitly approve verification</text>
+  <path d="M375 713 H605" class="call"/><text x="490" y="701" text-anchor="middle" class="msg">9 · Original + candidate + approval</text>
+  <path d="M605 768 H835" class="call"/><text x="720" y="756" text-anchor="middle" class="msg">10 · Verify-patch request</text>
+  <path d="M835 810 H1100" class="call"/><text x="967" y="798" text-anchor="middle" class="msg">11 · Syntax + available scanner rules</text>
+  <path d="M1100 850 H835" class="back"/><text x="967" y="839" text-anchor="middle" class="msg">12 · Before/after findings + diff</text>
+  <path d="M835 875 H375" class="back"/><text x="605" y="866" text-anchor="middle" class="msg">Verification state and remaining findings</text>
+</svg>

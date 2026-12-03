@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor User
+  participant Browser as React browser
+  participant Gateway as Express gateway
+  participant API as FastAPI
+  participant Store as MongoDB or in-memory fallback
+
+  User->>Browser: Open application
+  Browser->>Gateway: Request or validate session
+  Gateway->>Gateway: Sign / validate session ID with HMAC-SHA-256
+  Gateway-->>Browser: Session ID and signed bearer token
+  Browser->>Gateway: Scan/history request with session headers
+  Gateway->>Gateway: Validate session credentials
+  Gateway->>API: Forward request and internal token when configured
+  API->>API: Validate session credentials and scope report access
+  API->>Store: Read/write records for authenticated session ID
+  Store-->>API: Session-scoped data
+  API-->>Gateway: Report or history response
+  Gateway-->>Browser: Response
+  Note over Browser,Store: Browser localStorage is a fallback; session tokens are bearer credentials, not user accounts.

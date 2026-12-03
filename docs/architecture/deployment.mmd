@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph LOCAL["LOCAL DEVELOPMENT"]
+    Browser["Browser"]
+    App["Express + Vite<br/>localhost:3000"]
+    API["FastAPI<br/>localhost:8000"]
+    Ollama["Optional local Ollama"]
+    Browser --> App --> API
+    API -. optional inference .-> Ollama
+  end
+
+  subgraph OPTIONAL["OPTIONAL, USER-PROVISIONED CLOUD PATTERN"]
+    Static["Static frontend<br/>e.g. Netlify"]
+    Gateway["Express gateway<br/>e.g. Render"]
+    Backend["FastAPI service<br/>e.g. Render"]
+    Store["Optional MongoDB"]
+    Provider["Optional AI provider"]
+    Static --> Gateway --> Backend
+    Backend -. optional persistence .-> Store
+    Backend -. optional inference .-> Provider
+  end
+
+  classDef app fill:#1e3a8a,stroke:#60a5fa,color:#eff6ff
+  classDef backend fill:#134e4a,stroke:#2dd4bf,color:#f0fdfa
+  classDef gateway fill:#78350f,stroke:#f59e0b,color:#fffbeb
+  classDef optional fill:#4c1d95,stroke:#a78bfa,color:#f5f3ff
+  class Browser,Static app
+  class App,Gateway gateway
+  class API,Backend backend
+  class Ollama,Store,Provider optional
