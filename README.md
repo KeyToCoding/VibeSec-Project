@@ -1,253 +1,353 @@
 <div align="center">
 
-# 🛡️ VibeSec AI
+# VibeSec AI
 
-**Next-Generation AI Code Security Scanner, Real-Time Supply Chain Defense & Automated Vulnerability Remediation**
+### AI-Powered Code Security, Software Supply Chain Analysis and Automated Patch Verification
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Ollama](https://img.shields.io/badge/Ollama-qwen2.5--coder-000000?logo=ollama&logoColor=white)](https://ollama.com/)
-[![Google Gemini](https://img.shields.io/badge/Google_Gemini-API-4285F4?logo=google&logoColor=white)](https://ai.google.dev/)
+VibeSec AI combines static security analysis, package-registry checks and optional AI assistance in a full-stack application for reviewing code, URLs, uploaded projects and public GitHub repositories.
 
-*Developed by **Kartikey Vishwakarma** as a Major Project at **NIELIT Gorakhpur** under the **Information Security Education and Awareness (ISEA Phase 3)** initiative.*
+[![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=111827)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.3.5-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-20.19%20%7C%2022.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4.22.3-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111.0-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Semgrep](https://img.shields.io/badge/SAST-Semgrep%201.77.0-22A67A)](https://semgrep.dev/)
+[![Ollama](https://img.shields.io/badge/AI-Ollama%20%7C%20Gemini-6E56CF)](https://ollama.com/)
 
----
+[Repository](https://github.com/KeyToCoding/VibeSec-Project) ·
+[Setup](#local-installation) ·
+[Architecture](#system-architecture) ·
+[API](#api-reference) ·
+[Author](#author-and-maintainer)
 
 </div>
 
-## 📑 Table of Contents
+## Project overview
 
-- [Overview & Problem Statement](#-overview--problem-statement)
-- [Screenshots & Product Preview](#-screenshots--product-preview)
-- [Key Features](#-key-features)
-- [System Architecture & Data Flow](#-system-architecture--data-flow)
-- [Engineering Highlights & Technical Skills](#-engineering-highlights--technical-skills)
-- [Feature Walkthrough](#-feature-walkthrough)
-- [Local Installation & Setup](#-local-installation--setup)
-- [Environment Configuration](#-environment-configuration)
-- [Testing & Quality Assurance](#-testing--quality-assurance)
-- [Deployment Architecture](#-deployment-architecture)
-- [Project Roadmap](#-project-roadmap)
-- [Author & Academic Credit](#-author--academic-credit)
+VibeSec AI is a full-stack security review application built with React and TypeScript, an Express API gateway, and a Python FastAPI analysis service. It combines Semgrep and native AST/pattern checks with optional LLM assistance, and verifies proposed remediations by rerunning static checks against the candidate code. Supported inputs include source snippets, URLs, uploaded files or ZIP archives, and public GitHub repositories.
 
----
+The project was developed during Kartikey Vishwakarma's System and Software Security internship at NIELIT Gorakhpur under the Information Security Education and Awareness (ISEA Phase III) initiative of India's Ministry of Electronics and Information Technology (MeitY).
 
-## 🎯 Overview & Problem Statement
+## Application showcase
 
-Modern software engineering increasingly leverages AI code generation tools. However, AI-generated code frequently introduces severe security flaws:
-1. **Insecure Coding Patterns**: Unparameterized SQL strings, command execution via shell interpolation, hardcoded secrets, and unsafe deserialization.
-2. **AI Package Hallucination ("Slopsquatting")**: AI models frequently invent plausible-sounding library names (e.g., `jwt-super-auth-v2-guard`) that do not exist on public package registries. Attackers register these unclaimed names to execute arbitrary code upon installation.
-3. **Superficial AI Fixes**: Many AI assistants generate replacement code that introduces secondary vulnerabilities or fails to eliminate the root cause.
-4. **Session & Data Leakage**: Conventional multi-user audit tools often risk leaking audit logs, code snippets, or session findings across users.
+The following are the existing application screenshots in this repository. Click any image to inspect its original 1440 × 900 resolution; the images are displayed proportionally without cropping.
 
-**VibeSec AI** addresses these challenges through a unified, defense-in-depth security platform. It pairs static analysis (Semgrep, AST heuristics, Bandit) with **AI-powered reasoning** (local Ollama or Google Gemini) and features an **AI Fix & Verify Copilot** that deterministically re-tests synthesized patches in an isolated sandbox before recommending changes.
+### Security Operations Dashboard
 
----
+<p align="center">
+  <a href="docs/screenshots/dashboard.png">
+    <img src="docs/screenshots/dashboard.png" width="100%" alt="VibeSec AI Security Operations Dashboard">
+  </a>
+  <br><em>Dashboard — summarizes scan activity, severity trends and the multi-input audit entry point. The overview brings findings and scan launch controls into one review surface.</em>
+</p>
 
-## 📸 Screenshots & Product Preview
+### Code Scanner and Vulnerability Scan Results
 
-All preview images reflect the actual running application with realistic security demonstration scenarios.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/code-scanner.png">
+        <img src="docs/screenshots/code-scanner.png" width="100%" alt="VibeSec AI code scanner">
+      </a>
+      <br><em>Code scanner — accepts source snippets and exposes code, URL, file and GitHub scan modes. The gateway and backend validate and route the selected input to the matching analysis path.</em>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/scan-results.png">
+        <img src="docs/screenshots/scan-results.png" width="100%" alt="VibeSec AI vulnerability scan results">
+      </a>
+      <br><em>Scan results — presents findings with severity, risk context and remediation evidence. The view helps reviewers prioritize issues while keeping each finding inspectable.</em>
+    </td>
+  </tr>
+</table>
 
-### 1. Security Operations Dashboard
-The main dashboard provides real-time posture metrics (Total Audits, Critical Flaws, Files Inspected, Supply Chain Pass Rate), a historical severity trend chart, and the unified scan input panel.
+### AI Fix & Verify
 
-![VibeSec Dashboard](docs/screenshots/dashboard.png)
+<p align="center">
+  <a href="docs/screenshots/ai-fix-verify.png">
+    <img src="docs/screenshots/ai-fix-verify.png" width="100%" alt="VibeSec AI Fix and Verify review">
+  </a>
+  <br><em>AI Fix &amp; Verify — shows a proposed remediation and its diff before review. Verification reruns deterministic syntax and static-scanner checks against the proposed code; it does not execute the code or guarantee that the code is secure.</em>
+</p>
 
----
+### AI Security Assistant and Scan History
 
-### 2. Multi-Vector Code Scanner
-Supports direct code pasting across Python, JavaScript, TypeScript, Go, Java, and PHP, with quick-load presets for SQL Injection, Hardcoded Secrets, and Hallucinated Package attacks. Additional tabs support live URL scanning, multi-file/ZIP uploads (up to 100MB), and public GitHub repositories.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/ai-assistant.png">
+        <img src="docs/screenshots/ai-assistant.png" width="100%" alt="VibeSec contextual AI Security Assistant">
+      </a>
+      <br><em>AI Security Assistant — carries selected finding context into a follow-up security conversation. Responses depend on the configured model provider and should be reviewed.</em>
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/screenshots/scan-history.png">
+        <img src="docs/screenshots/scan-history.png" width="100%" alt="VibeSec scan history">
+      </a>
+      <br><em>Scan history — lists prior reports with scan type, finding counts and risk score. Browser-local history is supplemented by session-scoped API history when the backend is available.</em>
+    </td>
+  </tr>
+</table>
 
-![Code Scanner Interface](docs/screenshots/code-scanner.png)
+## Problem and motivation
 
----
+AI-assisted coding can introduce insecure patterns and plausible but nonexistent dependency names. Security review tools also need to keep reports scoped to the session that created them and avoid treating an AI-generated patch as proof of a fix. VibeSec brings these concerns into one review flow: static checks identify candidate issues, registry lookups check package existence, and an optional AI provider can explain findings or propose a change for deterministic rechecking.
 
-### 3. Vulnerability Findings & Risk Assessment
-Displays an aggregate Risk Score gauge, severity breakdown, OWASP Top 10 coverage matrix, attack scenarios, and an interactive side-by-side remediation diff.
+## Key features
 
-![Vulnerability Scan Results](docs/screenshots/scan-results.png)
+| Capability | Implemented behavior |
+| --- | --- |
+| Multi-input scanning | Source snippets, public URLs, uploaded files/ZIPs and public GitHub repositories. |
+| Static analysis | Semgrep with native AST/pattern-based fallback when Semgrep is unavailable. Static findings can be analyzed further by the configured LLM provider. |
+| Package existence checks | Extracts imports and scans `package.json` dependencies against the public npm registry or PyPI, depending on ecosystem. |
+| AI Fix & Verify | Generates a proposed patch, checks its syntax and reruns the available scanner rules; displays verification state and a diff for developer review. |
+| Contextual assistant | Sends a user question with optional finding context to the configured AI provider. |
+| Session-aware history | Validates HMAC-signed session credentials for API history and report access; also maintains a browser-local history fallback. |
+| URL inspection | Checks selected response headers and scripts after URL validation, including checks intended to restrict requests to private and metadata addresses. |
+| Reporting | Provides severity summaries, finding details, scan history and JSON export. |
 
----
+## System architecture
 
-### 4. AI Fix & Verify Copilot (Signature Feature)
-Analyzes detected flaws with LLM reasoning, synthesizes secure patches, displays unified diffs, and reruns static scanner rules in an isolated sandbox to deterministically verify that the vulnerability is resolved before presenting the fix.
-
-![AI Fix and Verify Copilot](docs/screenshots/ai-fix-verify.png)
-
----
-
-### 5. Contextual AI Security Assistant
-An interactive chatbot powered by Ollama or Gemini that automatically inherits active vulnerability context (rule ID, code snippet, line number, OWASP category) to guide developers through remediation.
-
-![AI Security Assistant](docs/screenshots/ai-assistant.png)
-
----
-
-### 6. Scan History Ledger & Session Isolation
-Audit history is tracked in a browser ledger isolated by cryptographic HMAC session tokens (`X-Session-ID` + `X-Session-Token`). Users can filter, sort, export audit snapshots to JSON, or inspect past scans.
-
-![Scan History Ledger](docs/screenshots/scan-history.png)
-
----
-
-## 🚀 Key Features
-
-| Feature | Description |
-| :--- | :--- |
-| **Multi-Vector Scanning** | Scan raw code snippets, live web URLs, uploaded source archives/ZIPs (up to 100MB), or public GitHub repositories. |
-| **Supply Chain Defense** | Actively detects AI-hallucinated dependencies by verifying declared packages against live PyPI and npm registries in real time. |
-| **AI Fix & Verify** | Generates contextual remediation patches using LLMs and deterministically re-audits the patched code in an isolated sandbox. |
-| **Contextual AI Chatbot** | Interactive security assistant with automated vulnerability context handoff for tailored explanations and exploit walk-throughs. |
-| **OWASP & CWE Mapping** | Automatically tags each finding with relevant OWASP Top 10 (2021) categories and CVE/CWE reference identifiers. |
-| **Cryptographic Session Isolation**| Enforces HMAC SHA-256 session tokens to guarantee that audit history and uploaded files remain strictly isolated per session. |
-| **Dual AI Provider Architecture** | Runs 100% locally and privately with **Ollama** (`qwen2.5-coder:7b`) for offline development, or scales with **Google Gemini API** (with a model available to your Gemini API account) for cloud production. |
-
----
-
-## 🏗️ System Architecture & Data Flow
-
-VibeSec follows a decoupled, three-tier architecture designed for defense-in-depth, strict separation of concerns, and resilience against server-side request forgery (SSRF).
+The diagram distinguishes the user-facing layers, internal services, external registries and optional integrations. The gateway-to-backend boundary uses an internal token when configured; external package registries and AI providers are not part of the application trust boundary.
 
 ```mermaid
-graph TD
-    User["👤 Developer / Auditor"] -->|Browser HTTPS| Frontend["🖥️ Client Tier: React 19 + Vite SPA<br/>• BugCrowd-inspired Dark Aesthetic<br/>• Risk Score Gauge & Severity Charts<br/>• Local History Ledger & Session Storage"]
+flowchart TB
+  subgraph U["USER LAYER"]
+    Dev["Developer"]
+    Analyst["Security analyst"]
+    Auditor["Software auditor"]
+  end
 
-    subgraph Gateway Tier
-        Frontend -->|REST / Multipart with X-Session-Token| Gateway["⚡ Express API Gateway (Node.js / TypeScript)<br/>• Session HMAC Validation & History Isolation<br/>• Rate Limiting & SSRF URL Verification<br/>• 100MB File Upload Sandbox & Path Traversal Guards"]
-    end
+  subgraph FE["FRONTEND · React + TypeScript + Vite"]
+    UI["Security dashboard · scanner · findings"]
+    FixUI["AI Fix & Verify"]
+    ChatUI["Contextual security assistant"]
+    HistUI["Scan history"]
+    UI --> FixUI
+    UI --> ChatUI
+    UI --> HistUI
+  end
 
-    subgraph Backend Core Tier
-        Gateway -->|Reverse Proxy with FASTAPI_INTERNAL_TOKEN| FastAPI["🐍 FastAPI Engine (Python 3.10+)<br/>• AsyncIO Task Orchestration<br/>• Unified Scanner Dispatcher"]
-        
-        FastAPI --> SAST["🔍 Static SAST & Heuristics<br/>• Semgrep Rule Engine<br/>• Native AST & Regex Patterns"]
-        FastAPI --> Hallucination["📦 Package Hallucination Detector<br/>• Live PyPI & npm Registry Checks<br/>• Slopsquatting Verification"]
-        FastAPI --> URLScanner["🌐 Web & URL Inspector<br/>• Security Headers (HSTS, CSP, XFO)<br/>• Leaked Secrets in Scripts"]
-        FastAPI --> RepoScanner["🐙 GitHub Repository Scanner<br/>• Git Tree Inspection<br/>• Committed Credential Audits"]
-    end
+  subgraph GW["API GATEWAY · Node.js + Express"]
+    Gateway["REST routes · request validation · rate limits"]
+    SessionGW["HMAC session validation"]
+    Upload["Upload controls · URL checks"]
+    InternalAuth["Optional internal-token header"]
+    Gateway --> SessionGW
+    Gateway --> Upload
+    Gateway --> InternalAuth
+  end
 
-    subgraph AI Remediation Tier
-        FastAPI --> Remediate["⚡ AI Fix & Verify Copilot<br/>• Vulnerability Context Extraction<br/>• Deterministic Sandbox Re-audit<br/>• Unified & Side-by-Side Diffs"]
-        FastAPI --> Chatbot["💬 SecurityBot Assistant<br/>• Context-Aware Exploit Reasoning<br/>• OWASP Top 10 Advisory"]
-        
-        Remediate --> LLMLocal["🦙 Ollama Engine (Local Dev)<br/>qwen2.5-coder:7b (Offline)"]
-        Remediate -.-> LLMCloud["☁️ Google Gemini API (Cloud)<br/>Configured Gemini model"]
-        Chatbot --> LLMLocal
-        Chatbot -.-> LLMCloud
-    end
+  subgraph BE["ANALYSIS SERVICE · Python + FastAPI"]
+    API["Async scan and API orchestration"]
+    SAST["Semgrep · AST · native patterns"]
+    Pkg["Package/import detection"]
+    URL["URL and script inspection"]
+    Repo["Public repository inspection"]
+    Verify["Patch syntax and scanner recheck"]
+    API --> SAST
+    API --> Pkg
+    API --> URL
+    API --> Repo
+    API --> Verify
+  end
 
-    subgraph Data Tier
-        FastAPI --> DB["🗄️ Persistence Store<br/>• MongoDB Atlas (Production)<br/>• In-Memory Store (Local Fallback)"]
-    end
+  subgraph AI["AI INTELLIGENCE · OPTIONAL PROVIDERS"]
+    LLM["Finding analysis · patch proposal · assistant"]
+    Ollama["Ollama · local or configured endpoint"]
+    Gemini["Google Gemini · optional"]
+    Groq["Groq · optional fallback when configured"]
+    LLM --> Ollama
+    LLM -. configured .-> Gemini
+    LLM -. configured .-> Groq
+  end
+
+  subgraph DATA["PERSISTENCE"]
+    Mongo["MongoDB · optional"]
+    Memory["In-memory fallback"]
+    Browser["Browser localStorage fallback"]
+  end
+
+  subgraph EXT["EXTERNAL SERVICES · OUTSIDE APPLICATION TRUST BOUNDARY"]
+    Registries["npm registry · PyPI"]
+    GitHub["GitHub public API / archives"]
+    Targets["User-selected public URL targets"]
+  end
+
+  Dev --> FE
+  Analyst --> FE
+  Auditor --> FE
+  FE -->|"REST / JSON / multipart"| Gateway
+  Gateway -->|"Internal REST request"| API
+  API --> LLM
+  Pkg --> Registries
+  Repo --> GitHub
+  URL --> Targets
+  API --> Mongo
+  Mongo -. unavailable / unconfigured .-> Memory
+  HistUI -. local fallback .-> Browser
+
+  classDef users fill:#334155,stroke:#94a3b8,color:#f8fafc
+  classDef frontend fill:#1e3a8a,stroke:#60a5fa,color:#eff6ff
+  classDef gateway fill:#78350f,stroke:#f59e0b,color:#fffbeb
+  classDef backend fill:#134e4a,stroke:#2dd4bf,color:#f0fdfa
+  classDef ai fill:#4c1d95,stroke:#a78bfa,color:#f5f3ff
+  classDef data fill:#14532d,stroke:#4ade80,color:#f0fdf4
+  classDef external fill:#374151,stroke:#9ca3af,color:#f9fafb
+  class Dev,Analyst,Auditor users
+  class UI,FixUI,ChatUI,HistUI frontend
+  class Gateway,SessionGW,Upload,InternalAuth gateway
+  class API,SAST,Pkg,URL,Repo,Verify backend
+  class LLM,Ollama,Gemini,Groq ai
+  class Mongo,Memory,Browser data
+  class Registries,GitHub,Targets external
 ```
 
-### Data Flow Overview
-1. **User Action**: The auditor pastes code, uploads a project archive, or inputs a URL/GitHub repository.
-2. **Gateway Verification**: The Express API gateway validates the request, enforces rate limits, checks for SSRF, sanitizes file names, and verifies session authentication.
-3. **Dispatch & Parallel Analysis**: The FastAPI backend runs static analysis patterns and supply chain checks concurrently via `asyncio.gather`.
-4. **AI Reasoning**: Potential findings are analyzed using LLM reasoning (Ollama locally or Gemini in cloud) to filter false positives and formulate attack scenarios.
-5. **Deterministic Verification**: When requesting a patch via **AI Fix & Verify**, the synthesized code is re-tested in an isolated temporary sandbox to verify rule clearance before presenting the diff to the auditor.
+Editable Mermaid source and rendered diagrams are in [`docs/architecture/`](docs/architecture/README.md).
 
----
+## Code scanning workflow
 
-## 💡 Engineering Highlights & Technical Skills
+1. The developer chooses code, URL, file/archive or public GitHub input in the React interface.
+2. The Express gateway validates the request and applies route-level controls; file uploads are bounded.
+3. FastAPI dispatches to the relevant scanner. Code scanning runs Semgrep or native AST/pattern checks.
+4. Candidate findings can be sent to the configured LLM for analysis while imported-package checks query the matching public registry.
+5. The API returns a report for review and may persist it by session. Registry existence is not a safety verdict.
 
-This project demonstrates core competencies across multiple engineering domains:
+See the rendered [code scanning sequence](docs/architecture/code-scanning.svg) and [Mermaid source](docs/architecture/code-scanning.mmd).
 
-### 1. Software Engineering & Systems Design
-- **Modern Full-Stack Stack**: React 19 with Vite, TypeScript, TailwindCSS, Node.js Express Gateway, and Python FastAPI.
-- **Resilient Architectural Decoupling**: Express handles perimeter traffic and file ingestion; FastAPI handles compute-intensive analysis; static and AI engines operate independently.
-- **Non-Blocking Concurrency**: Uses Python `asyncio` to execute static heuristics, package registry HTTP lookups, and AI model queries in parallel.
+## AI Fix & Verify workflow
 
-### 2. Cybersecurity Engineering
-- **SAST & Heuristic Engineering**: Implements custom regex and AST pattern matchers alongside Semgrep integration for CWE-89 (SQLi), CWE-78 (Command Injection), CWE-798 (Hardcoded Credentials), and CWE-502 (Insecure Deserialization).
-- **Supply Chain Defense**: Live registry checking against PyPI and npm to mitigate AI package hallucination risks before malicious dependencies can be introduced.
-- **Defense-in-Depth Web Security**: Mitigates SSRF via private IP blocks, defends against path traversal in file uploads, restricts uploads to 100MB, and enforces strict Content Security Policy headers.
-- **Session Isolation**: Employs HMAC SHA-256 signed session tokens to prevent IDOR (Insecure Direct Object Reference) access to historical audit logs.
+AI output is a proposal, not an automatic edit. The static checks below are deterministic with respect to the configured scanner rules, but they cover only patterns the scanners recognize.
 
-### 3. AI Engineering
-- **Dual AI Provider Routing**: Supports zero-cloud-cost, privacy-first local inference using **Ollama** (`qwen2.5-coder:7b`) while providing turnkey fallback to cloud providers (**Google Gemini API**, **Groq**).
-- **Deterministic Fix-and-Verify Pipeline**: Solves AI hallucination in code remediation by subjecting AI-generated patches to automated static analysis verification before developer acceptance.
-- **Context-Aware Prompt Engineering**: Structured system prompts with strict JSON schemas, token bounds, and localized code snippet context.
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Developer
+  participant UI as React interface
+  participant Gateway as Express gateway
+  participant API as FastAPI
+  participant Model as Configured AI provider
+  participant Scanner as Syntax and static checks
 
----
-
-## 🧭 Feature Walkthrough
-
-### 1. Running a Code Audit
-1. Navigate to the **New Scan** tab on the dashboard.
-2. Select **Code**, choose **Python**, and click one of the quick presets (e.g., **SQL Injection**).
-3. Click **SCAN NOW**. The progress indicator tracks the multi-stage pipeline: AST parsing, Semgrep heuristics, dependency registry checks, and AI reasoning.
-
-### 2. Inspecting Vulnerabilities
-1. Review the **Risk Score** and **Severity Breakdown** (Critical, High, Medium, Low).
-2. Expand the detected vulnerability card to inspect:
-   - Specific source lines and rule IDs.
-   - The concrete **Attack Scenario** explaining how an adversary could exploit the vulnerability.
-   - The **Side-by-Side Remediation Diff** comparing vulnerable code to secure practices.
-
-### 3. Remediating with AI Fix & Verify
-1. Click **AI Fix & Verify** on any detected flaw.
-2. The modal displays the flaw context, vulnerable snippet, and explanation.
-3. Click **Generate Secure Patch**. Ollama/Gemini synthesizes a remediation diff.
-4. The system automatically runs deterministic verification against the patch. When verified, a green badge confirms that the vulnerability rule has cleared.
-5. Click **Apply Fix to Editor** or copy the patch directly.
-
-### 4. Consulting the AI Security Assistant
-1. Click **Ask AI** on any vulnerability card or from the header.
-2. The assistant opens with pre-populated vulnerability context (file, line number, OWASP category).
-3. Ask follow-up questions such as *"How do I rewrite this query using SQLAlchemy ORM?"* or click quick-prompt chips.
-
-### 5. Managing Scan History
-1. Click **Scan History** in the navigation sidebar.
-2. Search past scans by vulnerability title or sort by risk score.
-3. Select audits and click **Export JSON** to generate machine-readable security reports.
-
----
-
-## 💻 Local Installation & Setup
-
-Clone the default branch or [download the ZIP](https://github.com/KeyToCoding/VibeSec-Project/archive/refs/heads/vibesec-deployment-ready.zip) and open the extracted project folder.
-
-```sh
-git clone --branch vibesec-deployment-ready https://github.com/KeyToCoding/VibeSec-Project.git
-cd VibeSec-Project
+  Developer->>UI: Select a finding and request a patch
+  UI->>Gateway: Finding context and selected code
+  Gateway->>API: Authenticated remediation request
+  API->>Model: Ask for a scoped remediation proposal
+  Model-->>API: Proposed code and explanation
+  API-->>UI: Candidate patch and diff
+  UI-->>Developer: Review proposal and diff
+  Developer->>UI: Explicitly approve verification
+  UI->>Gateway: Original code, candidate code, approval
+  Gateway->>API: Verify patch request
+  API->>Scanner: Syntax check and rerun available rules
+  Scanner-->>API: Before/after findings
+  API-->>UI: Verification state, remaining findings and diff
+  UI-->>Developer: Review results; decide whether to use the patch
 ```
 
-### Prerequisites
+The verification route requires explicit approval, checks syntax, reruns the available Semgrep/native rules against original and patched code, and reports whether the targeted finding remains. It does not execute generated code, modify repository files, or establish that a patch is completely secure. Inspect the [AI Fix & Verify sequence diagram](docs/architecture/ai-fix-verify.svg) and [Mermaid source](docs/architecture/ai-fix-verify.mmd).
 
-- **Node.js 24 LTS** with npm (recommended). The locked Vite dependencies require Node `^20.19.0 || >=22.12.0`.
-- **Python** with pip and venv. The Linux setup was checked with Python 3.12.
-- **Git** on PATH, including when starting from the ZIP.
-- **Ollama** is optional for basic startup. For local AI Fix & Verify and chat, [install and start Ollama](https://ollama.com/) and run `ollama pull qwen2.5-coder:7b`.
+## Package hallucination detection
 
-Use the local defaults for a first run. The example environment files contain production settings.
+The backend extracts imports from supported Python and JavaScript/TypeScript code and checks declared `package.json` dependencies. Python package names are checked against PyPI; JavaScript/TypeScript names are checked against npm. A missing result can be reported as a suspicious or hallucinated dependency. Network errors are treated conservatively by the current import checker, so an unavailable registry does not become a positive “nonexistent” result.
+
+Registry lookup verifies that a name resolves in that public registry. It does **not** assess package ownership, malicious behavior, vulnerabilities, typosquatting risk, version integrity or whether a package is approved for a project. Private registries and other ecosystems are not comprehensively covered.
+
+See the [package verification workflow](docs/architecture/package-hallucination.svg) and [Mermaid source](docs/architecture/package-hallucination.mmd).
+
+## Security and session isolation
+
+- The gateway and FastAPI service use HMAC-SHA-256 signatures to validate session identifiers for session-scoped history and report retrieval.
+- When `FASTAPI_INTERNAL_TOKEN` is configured, FastAPI checks the internal token on protected API routes; health, documentation and preflight requests are excluded.
+- The gateway applies route-level rate limits and upload limits. URL scanning includes checks intended to block private, loopback and metadata destinations.
+- The application has a browser-local history fallback. Backend history uses MongoDB when configured and available, otherwise an in-memory store; in-memory records do not survive a service restart.
+- Session tokens are bearer credentials, not user accounts or an identity-provider integration. Protect them as credentials; HMAC validation does not make an exposed token safe.
+
+The [session authentication and isolation diagram](docs/architecture/session-isolation.svg) and [Mermaid source](docs/architecture/session-isolation.mmd) show the request boundaries.
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
+| API gateway | Node.js, Express, TypeScript |
+| Analysis API | Python, FastAPI, Pydantic, HTTPX |
+| Static analysis | Semgrep, Python AST and native pattern checks |
+| AI integrations | Ollama by default; optional Google Gemini and Groq integrations when configured |
+| Persistence | MongoDB when configured and reachable; in-memory backend fallback; browser-local history fallback |
+| Dependency checks | Public npm and PyPI registry lookups |
+
+Badge versions reflect the checked-in dependency declarations and lockfile: the frontend lock resolves React 19.3.1, TypeScript 7.0.2, Vite 8.3.5 and Express 4.22.3; FastAPI is pinned to 0.111.0 and Semgrep to 1.77.0 in the backend requirements.
+
+## Repository structure
+
+```text
+.
+├── docs/
+│   ├── architecture/       # Mermaid sources and rendered SVG diagrams
+│   └── screenshots/        # Existing application screenshots
+├── scripts/                # Local startup, maintenance and Ollama proxy scripts
+├── src/                    # React application and shared UI
+├── server.ts               # Express gateway and Vite development serving
+├── vibesec/
+│   ├── backend/            # FastAPI API, scanners, models and unittest suite
+│   └── frontend/           # Shared frontend components
+├── DEPLOYMENT.md           # Optional deployment reference
+├── package.json
+└── README.md
+```
+
+## API reference
+
+FastAPI provides interactive OpenAPI documentation at `/docs` when the backend is running locally. The gateway exposes the scan, history and remediation routes for the application.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Backend health and configured AI-provider status |
+| `GET` | `/healthz` | Lightweight service health probe |
+| `GET` | `/api/session` | Issue or validate session credentials |
+| `POST` | `/api/scan/code` | Scan a source-code snippet |
+| `POST` | `/api/scan/url` | Inspect a URL |
+| `POST` | `/api/scan/upload` | Scan a file or ZIP archive |
+| `POST` | `/api/scan/github` | Scan a public GitHub repository |
+| `GET` | `/api/history` | Retrieve history for a valid session |
+| `GET` | `/api/scan/{scan_id}` | Retrieve a session-owned report |
+| `POST` | `/api/remediate/propose-patch` | Request a proposed remediation |
+| `POST` | `/api/remediate/verify-patch` | Recheck a proposed patch after approval |
+| `POST` | `/api/chat` | Send a contextual assistant request |
+| `POST` | `/api/chat/stream` | Stream assistant output |
+
+## Local installation
+
+### Requirements
+
+- Node.js `^20.19.0` or `>=22.12.0` (the Vite lockfile requirement) and npm.
+- Python 3.10 or later, pip and `venv`.
+- Git on `PATH`.
+- Ollama is optional for basic scanning; it is needed for local AI features unless another provider is configured.
 
 ### Linux or WSL
 
-In a terminal at the project root, install the backend dependencies and keep the backend running:
+From the repository root, install the Python backend dependencies and start FastAPI:
 
-```sh
+```bash
 cd vibesec/backend
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Open a second terminal at the project root:
+In another terminal, from the repository root:
 
-```sh
+```bash
 npm ci
-node --import tsx server.ts
+npm start
 ```
 
 ### Windows PowerShell
 
-For a first run, use WSL if the pinned Semgrep package fails on native Windows. The pinned release does not publish a Windows-specific wheel.
-
-For native Windows, install the dependencies from the project root before invoking the start script:
+The checked-in startup script expects the backend virtual environment and Node dependencies to be installed first. For native Windows, use WSL if the pinned Semgrep package cannot be installed in the native Python environment.
 
 ```powershell
 python -m venv vibesec\backend\.venv
@@ -256,93 +356,103 @@ npm ci
 .\scripts\Start-VibeSec.ps1
 ```
 
-Use PowerShell 7 for the management scripts. To stop those services, run `.\scripts\Stop-VibeSec.ps1`.
+Use PowerShell 7 for the management scripts. Stop services with `.\scripts\Stop-VibeSec.ps1`.
 
-### Confirm startup
+### Local endpoints and optional AI
 
-- **Application**: `http://localhost:3000`
-- **Backend health**: `http://127.0.0.1:8000/api/health`
-- **Backend API docs**: `http://127.0.0.1:8000/docs`
+- Application and Express gateway: `http://localhost:3000`
+- FastAPI health: `http://127.0.0.1:8000/api/health`
+- FastAPI OpenAPI documentation: `http://127.0.0.1:8000/docs`
 
----
+For local Ollama inference, start Ollama and pull `qwen2.5-coder:7b`. The project also includes a secured Ollama proxy and tunnel scripts for users who choose to configure the optional remote pattern; these are not required for local scanning.
 
-## ⚙️ Environment Configuration
+## Environment configuration
 
-Configuration templates are provided in `.env.example` and `vibesec/backend/.env.example`. Real `.env` files containing secrets are strictly excluded by `.gitignore`.
+Copy the provided templates as needed; do not commit real `.env` files. Production deployments should configure fresh high-entropy values for shared secrets and keep provider credentials on the server side.
 
-### Key Configuration Variables
+| Variable | Component | Purpose |
+| --- | --- | --- |
+| `PORT` | Express | Gateway port; local default is 3000 |
+| `FASTAPI_URL` | Express | FastAPI service URL; local default is `http://127.0.0.1:8000` |
+| `FASTAPI_INTERNAL_TOKEN` | Express and FastAPI | Optional shared credential for internal API requests |
+| `SESSION_SECRET` | Express and FastAPI | Shared HMAC signing secret for session credentials |
+| `AI_PROVIDER` | FastAPI | Selects the configured provider path; Ollama is the default |
+| `OLLAMA_URL`, `OLLAMA_MODEL` | FastAPI | Ollama endpoint and model; default model is `qwen2.5-coder:7b` |
+| `OLLAMA_PROXY_TOKEN` | FastAPI and optional proxy | Authenticates requests to the optional Ollama proxy |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | FastAPI | Optional Gemini integration configuration |
+| `GROQ_API_KEY` | FastAPI | Optional Groq fallback configuration |
+| `MONGODB_URI` | FastAPI | Optional MongoDB persistence; in-memory fallback otherwise |
+| `GITHUB_TOKEN` | FastAPI | Optional token for GitHub API rate-limit headroom |
+| `VITE_API_BASE_URL`, `ALLOWED_ORIGINS` | Frontend/gateway | Optional API origin and allowed frontend origins |
 
-| Variable | Scope | Default / Example | Purpose |
-| :--- | :--- | :--- | :--- |
-| `PORT` | Gateway | `3000` | Port for the Express gateway & Vite server |
-| `FASTAPI_URL` | Gateway | `http://127.0.0.1:8000` | Target URL for the internal FastAPI backend |
-| `FASTAPI_INTERNAL_TOKEN`| Gateway/Backend | *(32-char hex string)* | Shared internal token for reverse proxy security |
-| `SESSION_SECRET` | Gateway/Backend | *(32-char hex string)* | Shared HMAC secret for session authentication |
-| `AI_PROVIDER` | Backend | `ollama` (dev) / `gemini` (prod) | Active AI inference engine |
-| `OLLAMA_URL` | Backend | `http://127.0.0.1:11434` | Endpoint for local Ollama service |
-| `OLLAMA_MODEL` | Backend | `qwen2.5-coder:7b` | Primary local LLM for code remediation |
-| `GEMINI_API_KEY` | Backend | *(optional in dev)* | Google Gemini API key for cloud inference |
-| `GEMINI_MODEL` | Backend | Set explicitly | Choose a model available to your Gemini API account |
-| `MONGODB_URI` | Backend | *(optional)* | MongoDB connection string (falls back to in-memory) |
+See [`.env.example`](.env.example), [`vibesec/backend/.env.example`](vibesec/backend/.env.example) and [the deployment reference](DEPLOYMENT.md) for additional configuration context.
 
----
+## Testing and reliability
 
-## 🧪 Testing & Quality Assurance
+The backend suite uses Python's built-in `unittest`: eight test modules define 97 test methods. The tests cover API validation and health responses, internal-token and session/HMAC access checks, scan-history ownership, upload constraints, URL validation, GitHub scanner behavior, environment-file detection, remediation proposal/verification, and mocked Ollama/provider and proxy behavior.
 
-The repository includes backend unit/integration tests and frontend TypeScript verification.
+Run the backend suite from `vibesec\backend` after installing its requirements:
 
-### Run Backend Integration Tests
 ```powershell
-cd vibesec\backend
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
-```
-*Current test suite covers session isolation, tamper-evident HMAC validation, file upload limits, and remediation verification endpoints (29 tests passing).*
-
-### Run Frontend TypeScript Checks & Build
-```powershell
-# TypeScript type check
-npm run lint
-
-# Production build validation
-npm run build
+python -m unittest discover -s tests -p "test_*.py" -v
 ```
 
----
+The frontend scripts are `npm run lint` (TypeScript no-emit check) and `npm run build` (Vite production build). These commands were not run as part of this documentation-only update; no new test-pass or coverage claim is made here.
 
-## 🌐 Deployment Architecture
+## Deployment architecture
 
-For detailed production deployment instructions across cloud platforms (**Netlify** for the React SPA, **Render** for the Express Gateway, and **Render** for the FastAPI service), refer to:
+The repository includes an optional reference pattern for a static frontend, Express gateway and FastAPI backend, with optional MongoDB and AI-provider services. It is configuration guidance, not evidence that these services have been provisioned or that a public VibeSec deployment is live.
 
-👉 **[DEPLOYMENT.md](DEPLOYMENT.md)**
+```mermaid
+flowchart LR
+  subgraph LOCAL["LOCAL DEVELOPMENT"]
+    Browser["Browser"]
+    App["Express + Vite<br/>localhost:3000"]
+    API["FastAPI<br/>localhost:8000"]
+    Ollama["Optional local Ollama"]
+    Browser --> App --> API
+    API -. optional inference .-> Ollama
+  end
 
-*Note: The application is designed for local evaluation and cloud deployment readiness. No live production instances are running unless configured by the user.*
+  subgraph OPTIONAL["OPTIONAL, USER-PROVISIONED CLOUD PATTERN"]
+    Static["Static frontend<br/>e.g. Netlify"]
+    Gateway["Express gateway<br/>e.g. Render"]
+    Backend["FastAPI service<br/>e.g. Render"]
+    Store["Optional MongoDB"]
+    Provider["Optional AI provider"]
+    Static --> Gateway --> Backend
+    Backend -. optional persistence .-> Store
+    Backend -. optional inference .-> Provider
+  end
+```
 
----
+No public deployment URL is advertised. Review the [deployment reference](DEPLOYMENT.md) and each provider's current limits and security guidance before creating services. The rendered [deployment diagram](docs/architecture/deployment.svg) and [Mermaid source](docs/architecture/deployment.mmd) describe the optional pattern.
 
-## 🗺️ Project Roadmap
+## Limitations
 
-- [x] **Static SAST Engine**: Rule heuristics for SQLi, Command Injection, Secrets, and Insecure Deserialization.
-- [x] **Supply Chain Defense**: Real-time npm and PyPI hallucination verification.
-- [x] **AI Fix & Verify**: Local patch generation with deterministic sandbox re-auditing.
-- [x] **Session Isolation**: HMAC SHA-256 signed session credentials for audit ledger safety.
-- [x] **Multi-Input Ingestion**: Code snippets, multi-file/ZIP archives, live URLs, and GitHub repos.
-- [ ] **IDE Extensions**: VS Code and JetBrains plugins for real-time in-editor hallucination warnings.
-- [ ] **CI/CD GitHub Action**: Automated PR scanning and fix suggestions in pull request workflows.
-- [ ] **Container Image Auditing**: Static analysis for Dockerfiles and base image CVE matching.
+- Static checks are rule- and pattern-based; they can miss vulnerabilities and produce false positives. A clean result is not proof of security.
+- AI-generated explanations and patches may be incorrect. Review findings and proposed code; verification only reports the result of available checks.
+- Public registry existence checks do not determine package safety and do not comprehensively cover private registries or ecosystems beyond npm and PyPI.
+- Registry, GitHub, model-provider and target-site availability can affect scan results or response time.
+- Browser history is local to the browser profile. Backend in-memory history is ephemeral unless MongoDB is configured.
+- Session HMAC is not account authentication. Protect session tokens and configure deployment secrets securely.
 
----
+## Roadmap
 
-## 👤 Author & Academic Credit
+- IDE integrations for in-editor feedback.
+- CI integration for pull-request scanning.
+- Broader dependency ecosystems and package-risk signals beyond registry existence.
+- Additional dynamic and container-image analysis, with explicit execution isolation and clear coverage boundaries.
 
-**Kartikey Vishwakarma**  
-- **GitHub**: [@KeyToCoding](https://github.com/KeyToCoding)  
-- **Repository**: [KeyToCoding/VibeSec-Project](https://github.com/KeyToCoding/VibeSec-Project)  
-- **LinkedIn**: [linkedin.com/in/kartikey28](https://linkedin.com/in/kartikey28)  
-- **Project Context**: Major Project 2026, National Institute of Electronics & Information Technology (NIELIT) Gorakhpur  
-- **Program**: Information Security Education and Awareness (ISEA Phase 3)  
+These are prospective items, not currently documented as implemented features.
 
----
+## Research and internship background
 
-<div align="center">
-<sub>Built with dedication for NIELIT Gorakhpur · ISEA Phase 3 Internship Project · 2026</sub>
-</div>
+VibeSec AI was developed during a System and Software Security internship at **NIELIT Gorakhpur**, under the **Information Security Education and Awareness (ISEA Phase III)** initiative of the **Ministry of Electronics and Information Technology (MeitY)**. Acknowledgement to mentors **Satyam Singh** and **Prashant Tripathi** for their guidance. This acknowledgement does not imply institutional endorsement, government certification or production adoption.
+
+## Author and maintainer
+
+**Kartikey Vishwakarma** — original project author and maintainer<br>
+GitHub: [@KeyToCoding](https://github.com/KeyToCoding)<br>
+LinkedIn: [kartikey28](https://www.linkedin.com/in/kartikey28/)<br>
+Verified Git identity email: 145832147+KeyToCoding@users.noreply.github.com

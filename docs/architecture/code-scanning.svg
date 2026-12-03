@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">VibeSec AI code scanning workflow</title>
+  <desc id="desc">A scan request passes through the Express gateway to FastAPI, where static checks run alongside optional AI analysis and public registry checks.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e2e8f0}.title{font-size:26px;font-weight:700;fill:#f8fafc}.sub{font-size:14px;fill:#94a3b8}.label{font-size:14px;font-weight:700}.node{font-size:16px;font-weight:600}.small{font-size:13px;fill:#cbd5e1}.flow{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="820" rx="18" fill="#0b1020"/>
+  <text x="48" y="50" class="title">Code Scanning · Request to Review</text>
+  <text x="48" y="76" class="sub">Static checks are the analysis baseline; AI and registry results are supplementary evidence.</text>
+  <rect x="225" y="112" width="750" height="114" rx="14" fill="#172033" stroke="#64748b" stroke-width="2"/>
+  <text x="252" y="140" class="label" fill="#cbd5e1">1 · SOURCE CODE INPUT</text>
+  <rect x="300" y="158" width="600" height="55" rx="10" fill="#334155" stroke="#94a3b8"/>
+  <text x="600" y="191" text-anchor="middle" class="node">Submitted source code · language · filename</text>
+  <path d="M600 227 V250" class="flow"/>
+  <rect x="225" y="254" width="750" height="97" rx="14" fill="#20170e" stroke="#f59e0b" stroke-width="2"/>
+  <text x="252" y="282" class="label" fill="#fbbf24">2 · EXPRESS GATEWAY</text>
+  <text x="600" y="313" text-anchor="middle" class="node">Validate request · apply route limits · forward to FastAPI</text>
+  <text x="600" y="335" text-anchor="middle" class="small">Upload bounds and URL checks apply to their respective routes</text>
+  <path d="M600 352 V375" class="flow"/>
+  <rect x="225" y="379" width="750" height="100" rx="14" fill="#0d2425" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="252" y="407" class="label" fill="#5eead4">3 · FASTAPI DISPATCH</text>
+  <text x="600" y="438" text-anchor="middle" class="node">FastAPI code endpoint dispatches to the code-scanning orchestrator</text>
+  <text x="600" y="461" text-anchor="middle" class="small">Other input types use their respective scanner paths</text>
+  <path d="M600 480 V500" class="flow"/>
+  <rect x="225" y="504" width="750" height="93" rx="14" fill="#134e4a" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="252" y="532" class="label" fill="#5eead4">4 · DETERMINISTIC STATIC CHECKS</text>
+  <text x="600" y="557" text-anchor="middle" class="node">Semgrep or native AST / pattern fallback returns candidate findings</text>
+  <text x="600" y="580" text-anchor="middle" class="small">The code path does not execute the submitted source</text>
+  <text x="600" y="621" text-anchor="middle" class="label" fill="#cbd5e1">5 · SUPPLEMENTARY CHECKS RUN WHEN APPLICABLE</text>
+  <path d="M420 598 C420 611 320 619 320 641" class="flow"/>
+  <path d="M780 598 C780 611 880 619 880 641" class="flow"/>
+  <rect x="74" y="645" width="340" height="92" rx="14" fill="#4c1d95" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="786" y="645" width="340" height="92" rx="14" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+  <text x="244" y="674" text-anchor="middle" class="node">Optional AI analysis</text>
+  <text x="244" y="700" text-anchor="middle" class="small">Finding context to configured model</text>
+  <text x="244" y="721" text-anchor="middle" class="small">Advisory, not a scanner verdict</text>
+  <text x="956" y="674" text-anchor="middle" class="node">Package-name lookup</text>
+  <text x="956" y="700" text-anchor="middle" class="small">Public npm / PyPI registries</text>
+  <text x="956" y="721" text-anchor="middle" class="small">Network failure is inconclusive</text>
+  <path d="M244 739 V754 H600 M956 739 V754 H600 V763" class="flow"/>
+  <rect x="225" y="767" width="750" height="45" rx="14" fill="#102319" stroke="#4ade80" stroke-width="2"/>
+  <text x="600" y="796" text-anchor="middle" class="node">6 · Combined report returned to the frontend for review</text>
+</svg>

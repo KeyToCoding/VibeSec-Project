@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title desc">
+  <title id="title">Session authentication and report isolation</title>
+  <desc id="desc">The browser presents an HMAC-signed session token; Express and FastAPI validate credentials before session-scoped report access.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e2e8f0}.title{font-size:26px;font-weight:700;fill:#f8fafc}.sub{font-size:14px;fill:#94a3b8}.actor{font-size:15px;font-weight:700}.msg{font-size:13px;fill:#cbd5e1}.line{stroke:#64748b;stroke-width:2;stroke-dasharray:6 6}.call{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}.back{stroke:#a78bfa;stroke-width:2;stroke-dasharray:7 5;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1200" height="860" rx="18" fill="#0b1020"/>
+  <text x="48" y="50" class="title">Session Authentication &amp; Isolation</text>
+  <text x="48" y="76" class="sub">Session scoping is not account authentication. Session tokens are bearer credentials and must be protected.</text>
+  <rect x="48" y="110" width="220" height="58" rx="11" fill="#1e3a8a" stroke="#60a5fa"/><text x="158" y="145" text-anchor="middle" class="actor">Browser / React</text>
+  <rect x="340" y="110" width="220" height="58" rx="11" fill="#78350f" stroke="#f59e0b"/><text x="450" y="145" text-anchor="middle" class="actor">Express gateway</text>
+  <rect x="632" y="110" width="220" height="58" rx="11" fill="#134e4a" stroke="#2dd4bf"/><text x="742" y="145" text-anchor="middle" class="actor">FastAPI service</text>
+  <rect x="924" y="110" width="220" height="58" rx="11" fill="#14532d" stroke="#4ade80"/><text x="1034" y="145" text-anchor="middle" class="actor">History store</text>
+  <path d="M158 168 V670 M450 168 V670 M742 168 V670 M1034 168 V670" class="line"/>
+  <path d="M158 220 H450" class="call"/><text x="304" y="208" text-anchor="middle" class="msg">1 · Request session credentials</text>
+  <path d="M450 278 V300" class="call"/><text x="590" y="274" class="msg">2 · Sign / validate ID with HMAC-SHA-256</text>
+  <path d="M450 340 H158" class="back"/><text x="304" y="328" text-anchor="middle" class="msg">3 · Return session ID + signed token</text>
+  <path d="M158 396 H450" class="call"/><text x="304" y="384" text-anchor="middle" class="msg">4 · API request + session headers</text>
+  <path d="M450 450 H742" class="call"/><text x="596" y="438" text-anchor="middle" class="msg">5 · Validate; forward internal token if configured</text>
+  <path d="M742 500 H1034" class="call"/><text x="888" y="488" text-anchor="middle" class="msg">6 · Read / write by authenticated session ID</text>
+  <path d="M1034 550 H742" class="back"/><text x="888" y="538" text-anchor="middle" class="msg">7 · Session-scoped records</text>
+  <path d="M742 600 H450" class="back"/><text x="596" y="588" text-anchor="middle" class="msg">8 · Report / history response</text>
+  <path d="M450 650 H158" class="back"/><text x="304" y="638" text-anchor="middle" class="msg">9 · Render result in the current client</text>
+  <rect x="55" y="708" width="1090" height="105" rx="13" fill="#172033" stroke="#64748b"/>
+  <text x="80" y="741" class="actor">Persistence and fallback behavior</text>
+  <text x="80" y="770" class="msg">MongoDB when configured and reachable · otherwise in-memory API history · browser localStorage fallback</text>
+  <text x="80" y="793" class="msg">In-memory records do not survive restart; browser-local history belongs to that browser profile.</text>
+</svg>

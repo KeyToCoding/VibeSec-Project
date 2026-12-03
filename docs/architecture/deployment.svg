@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="title desc">
+  <title id="title">Local and optional cloud deployment architecture</title>
+  <desc id="desc">Local development runs the browser, Express and FastAPI on the developer machine; an optional user-provisioned pattern separates static frontend, gateway, backend and optional data or AI services.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#e2e8f0}.title{font-size:26px;font-weight:700;fill:#f8fafc}.sub{font-size:14px;fill:#94a3b8}.label{font-size:15px;font-weight:700;letter-spacing:1px}.node{font-size:16px;font-weight:600}.small{font-size:13px;fill:#cbd5e1}.flow{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}.dash{stroke:#a78bfa;stroke-width:2;stroke-dasharray:7 5;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1280" height="740" rx="18" fill="#0b1020"/>
+  <text x="48" y="50" class="title">Deployment · Local First, Cloud Optional</text>
+  <text x="48" y="76" class="sub">Reference topology only. No public VibeSec deployment is claimed or included in this diagram as active infrastructure.</text>
+  <rect x="44" y="105" width="570" height="550" rx="18" fill="#111c36" stroke="#60a5fa" stroke-width="2"/>
+  <text x="72" y="141" class="label" fill="#93c5fd">LOCAL DEVELOPMENT</text>
+  <rect x="108" y="181" width="190" height="74" rx="12" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="354" y="181" width="190" height="74" rx="12" fill="#78350f" stroke="#f59e0b"/>
+  <rect x="354" y="323" width="190" height="74" rx="12" fill="#134e4a" stroke="#2dd4bf"/>
+  <rect x="354" y="469" width="190" height="74" rx="12" fill="#4c1d95" stroke="#a78bfa"/>
+  <text x="203" y="212" text-anchor="middle" class="node">Browser</text><text x="203" y="235" text-anchor="middle" class="small">localhost UI</text>
+  <text x="449" y="212" text-anchor="middle" class="node">Express + Vite</text><text x="449" y="235" text-anchor="middle" class="small">localhost:3000</text>
+  <text x="449" y="354" text-anchor="middle" class="node">FastAPI</text><text x="449" y="377" text-anchor="middle" class="small">localhost:8000</text>
+  <text x="449" y="500" text-anchor="middle" class="node">Optional Ollama</text><text x="449" y="523" text-anchor="middle" class="small">local inference</text>
+  <path d="M299 218 H347" class="flow"/><path d="M449 256 V316" class="flow"/><path d="M449 398 V462" class="dash"/>
+  <text x="473" y="439" class="small">optional model call</text>
+
+  <rect x="666" y="105" width="570" height="550" rx="18" fill="#171323" stroke="#a78bfa" stroke-width="2"/>
+  <text x="694" y="141" class="label" fill="#c4b5fd">OPTIONAL · USER-PROVISIONED CLOUD PATTERN</text>
+  <rect x="718" y="181" width="190" height="74" rx="12" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="994" y="181" width="190" height="74" rx="12" fill="#78350f" stroke="#f59e0b"/>
+  <rect x="994" y="323" width="190" height="74" rx="12" fill="#134e4a" stroke="#2dd4bf"/>
+  <rect x="718" y="469" width="190" height="74" rx="12" fill="#14532d" stroke="#4ade80"/>
+  <rect x="994" y="469" width="190" height="74" rx="12" fill="#4c1d95" stroke="#a78bfa"/>
+  <text x="813" y="212" text-anchor="middle" class="node">Static frontend</text><text x="813" y="235" text-anchor="middle" class="small">e.g. Netlify</text>
+  <text x="1089" y="212" text-anchor="middle" class="node">Express gateway</text><text x="1089" y="235" text-anchor="middle" class="small">e.g. Render</text>
+  <text x="1089" y="354" text-anchor="middle" class="node">FastAPI service</text><text x="1089" y="377" text-anchor="middle" class="small">e.g. Render</text>
+  <text x="813" y="500" text-anchor="middle" class="node">Optional MongoDB</text><text x="813" y="523" text-anchor="middle" class="small">operator configured</text>
+  <text x="1089" y="500" text-anchor="middle" class="node">Optional AI provider</text><text x="1089" y="523" text-anchor="middle" class="small">Ollama / Gemini / Groq</text>
+  <path d="M909 218 H987" class="flow"/><path d="M1089 256 V316" class="flow"/><path d="M994 505 H916" class="dash"/><path d="M1089 398 V462" class="dash"/>
+  <text x="945" y="570" class="small">optional persistence</text>
+  <text x="640" y="699" text-anchor="middle" class="small">Service names are examples from the repository deployment guide; each service must be provisioned and secured by its operator.</text>
+</svg>

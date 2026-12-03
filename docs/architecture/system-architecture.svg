@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1010" viewBox="0 0 1280 1010" role="img" aria-labelledby="title desc">
+  <title id="title">VibeSec AI layered system architecture</title>
+  <desc id="desc">Layered view of users, React frontend, Express gateway, FastAPI analysis, optional AI and external services, and persistence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#e2e8f0}
+      .title{font-size:27px;font-weight:700;fill:#f8fafc}
+      .sub{font-size:14px;fill:#94a3b8}
+      .label{font-size:14px;font-weight:700;letter-spacing:1px}
+      .node{font-size:16px;font-weight:600}
+      .small{font-size:13px;fill:#cbd5e1}
+      .flow{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke-dasharray:6 6}
+    </style>
+  </defs>
+  <rect width="1280" height="1010" rx="18" fill="#0b1020"/>
+  <text x="54" y="52" class="title">VibeSec AI · Layered System Architecture</text>
+  <text x="54" y="78" class="sub">Internal services are separated from optional integrations and external trust boundaries.</text>
+
+  <rect x="42" y="102" width="1196" height="104" rx="14" fill="#172033" stroke="#64748b" stroke-width="2"/>
+  <text x="64" y="128" class="label" fill="#cbd5e1">01 · USER LAYER</text>
+  <rect x="84" y="145" width="325" height="43" rx="10" fill="#334155" stroke="#94a3b8"/>
+  <rect x="477" y="145" width="325" height="43" rx="10" fill="#334155" stroke="#94a3b8"/>
+  <rect x="870" y="145" width="325" height="43" rx="10" fill="#334155" stroke="#94a3b8"/>
+  <text x="246" y="172" text-anchor="middle" class="node">Developer</text>
+  <text x="639" y="172" text-anchor="middle" class="node">Security analyst</text>
+  <text x="1032" y="172" text-anchor="middle" class="node">Software auditor</text>
+
+  <path d="M640 207 V223" class="flow"/>
+  <rect x="42" y="226" width="1196" height="128" rx="14" fill="#111c36" stroke="#60a5fa" stroke-width="2"/>
+  <text x="64" y="252" class="label" fill="#93c5fd">02 · FRONTEND · REACT + TYPESCRIPT + VITE</text>
+  <rect x="74" y="270" width="355" height="62" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="462" y="270" width="230" height="62" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="725" y="270" width="220" height="62" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>
+  <rect x="978" y="270" width="226" height="62" rx="10" fill="#1e3a8a" stroke="#60a5fa"/>
+  <text x="251" y="296" text-anchor="middle" class="node">Dashboard · Scanner</text>
+  <text x="251" y="317" text-anchor="middle" class="small">Risk and finding views</text>
+  <text x="577" y="306" text-anchor="middle" class="node">AI Fix &amp; Verify</text>
+  <text x="835" y="306" text-anchor="middle" class="node">Security assistant</text>
+  <text x="1091" y="306" text-anchor="middle" class="node">Scan history</text>
+
+  <path d="M640 355 V371" class="flow"/>
+  <rect x="42" y="374" width="1196" height="126" rx="14" fill="#20170e" stroke="#f59e0b" stroke-width="2"/>
+  <text x="64" y="400" class="label" fill="#fbbf24">03 · API GATEWAY · NODE.JS + EXPRESS</text>
+  <rect x="74" y="418" width="300" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
+  <rect x="399" y="418" width="260" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
+  <rect x="684" y="418" width="245" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
+  <rect x="954" y="418" width="250" height="58" rx="10" fill="#78350f" stroke="#f59e0b"/>
+  <text x="224" y="443" text-anchor="middle" class="node">REST routes</text>
+  <text x="224" y="463" text-anchor="middle" class="small">Request validation · rate limits</text>
+  <text x="529" y="452" text-anchor="middle" class="node">HMAC session checks</text>
+  <text x="806" y="443" text-anchor="middle" class="node">Upload controls</text>
+  <text x="806" y="463" text-anchor="middle" class="small">URL security checks</text>
+  <text x="1079" y="443" text-anchor="middle" class="node">Internal API token</text>
+  <text x="1079" y="463" text-anchor="middle" class="small">When configured</text>
+
+  <path d="M640 501 V517" class="flow"/>
+  <rect x="42" y="520" width="1196" height="158" rx="14" fill="#0d2425" stroke="#2dd4bf" stroke-width="2"/>
+  <text x="64" y="546" class="label" fill="#5eead4">04 · ANALYSIS SERVICE · PYTHON + FASTAPI</text>
+  <rect x="74" y="565" width="250" height="83" rx="10" fill="#134e4a" stroke="#2dd4bf"/>
+  <rect x="349" y="565" width="250" height="83" rx="10" fill="#134e4a" stroke="#2dd4bf"/>
+  <rect x="624" y="565" width="250" height="83" rx="10" fill="#134e4a" stroke="#2dd4bf"/>
+  <rect x="899" y="565" width="305" height="83" rx="10" fill="#134e4a" stroke="#2dd4bf"/>
+  <text x="199" y="592" text-anchor="middle" class="node">Async orchestration</text>
+  <text x="199" y="615" text-anchor="middle" class="small">Code · URL · file · repo</text>
+  <text x="474" y="592" text-anchor="middle" class="node">Static analysis</text>
+  <text x="474" y="615" text-anchor="middle" class="small">Semgrep · AST · patterns</text>
+  <text x="749" y="592" text-anchor="middle" class="node">Package checks</text>
+  <text x="749" y="615" text-anchor="middle" class="small">Imports · manifests</text>
+  <text x="1051" y="592" text-anchor="middle" class="node">Remediation recheck</text>
+  <text x="1051" y="615" text-anchor="middle" class="small">Syntax · available scanner rules</text>
+
+  <path d="M640 679 V695" class="flow"/>
+  <rect x="42" y="698" width="580" height="137" rx="14" fill="#1b1232" stroke="#a78bfa" stroke-width="2"/>
+  <text x="64" y="724" class="label" fill="#c4b5fd">05 · AI INTELLIGENCE · OPTIONAL</text>
+  <rect x="74" y="744" width="242" height="67" rx="10" fill="#4c1d95" stroke="#a78bfa"/>
+  <rect x="336" y="744" width="250" height="67" rx="10" fill="#4c1d95" stroke="#a78bfa"/>
+  <text x="195" y="770" text-anchor="middle" class="node">Finding analysis</text>
+  <text x="195" y="792" text-anchor="middle" class="small">Patch proposal · assistant</text>
+  <text x="461" y="770" text-anchor="middle" class="node">Ollama · local endpoint</text>
+  <text x="461" y="792" text-anchor="middle" class="small">Gemini / Groq when configured</text>
+
+  <rect x="658" y="698" width="580" height="137" rx="14" fill="#151a23" stroke="#9ca3af" stroke-width="2"/>
+  <text x="680" y="724" class="label" fill="#d1d5db">EXTERNAL SERVICES · SEPARATE TRUST BOUNDARY</text>
+  <rect x="686" y="744" width="162" height="67" rx="10" fill="#374151" stroke="#9ca3af"/>
+  <rect x="866" y="744" width="162" height="67" rx="10" fill="#374151" stroke="#9ca3af"/>
+  <rect x="1046" y="744" width="162" height="67" rx="10" fill="#374151" stroke="#9ca3af"/>
+  <text x="767" y="783" text-anchor="middle" class="node">npm · PyPI</text>
+  <text x="947" y="783" text-anchor="middle" class="node">GitHub</text>
+  <text x="1127" y="773" text-anchor="middle" class="node">Public URL</text>
+  <text x="1127" y="794" text-anchor="middle" class="small">user-selected</text>
+
+  <path d="M640 836 V852" class="flow"/>
+  <rect x="42" y="855" width="1196" height="119" rx="14" fill="#102319" stroke="#4ade80" stroke-width="2"/>
+  <text x="64" y="881" class="label" fill="#86efac">06 · PERSISTENCE AND CLIENT FALLBACKS</text>
+  <rect x="112" y="899" width="310" height="53" rx="10" fill="#14532d" stroke="#4ade80"/>
+  <rect x="485" y="899" width="310" height="53" rx="10" fill="#14532d" stroke="#4ade80"/>
+  <rect x="858" y="899" width="310" height="53" rx="10" fill="#14532d" stroke="#4ade80"/>
+  <text x="267" y="932" text-anchor="middle" class="node">MongoDB · optional</text>
+  <text x="640" y="932" text-anchor="middle" class="node">In-memory API fallback</text>
+  <text x="1013" y="932" text-anchor="middle" class="node">Browser localStorage fallback</text>
+
+  <text x="54" y="995" class="sub">Arrows indicate application data flow. Optional services and public endpoints require operator configuration and remain outside the core trust boundary.</text>
+</svg>

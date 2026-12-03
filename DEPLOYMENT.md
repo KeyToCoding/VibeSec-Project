@@ -1,13 +1,13 @@
-# VibeSec Zero-Cost Production Deployment Guide
+# VibeSec Optional Deployment Reference
 
-This guide details the complete configuration for running VibeSec with **100% free, zero-cost services**:
+This document describes one optional deployment pattern for operators who choose to provision and maintain their own services:
 - **Netlify Free Tier** (React + Vite Static SPA)
 - **Render Free Tier** (Express API Gateway)
 - **Render Free Tier** (FastAPI Backend Service)
 - **Cloudflare Quick Tunnel** (Free HTTPS tunnel with zero domain or account needed)
 - **Local Windows Ollama** (`qwen2.5-coder:7b` via an authenticated security proxy)
 
-No paid cloud subscriptions, custom domains, or paid AI API keys are required.
+This is configuration guidance, not a verified or active deployment. No VibeSec public production services are advertised by this repository. Platform tiers, free-service limits, pricing, availability, and security behavior can change; verify them directly before provisioning. The example architecture and sample service URLs must be replaced with values from services you control.
 
 ---
 
