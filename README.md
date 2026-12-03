@@ -243,7 +243,7 @@ sequenceDiagram
   API->>Scanner: Syntax check and rerun available rules
   Scanner-->>API: Before/after findings
   API-->>UI: Verification state, remaining findings and diff
-  UI-->>Developer: Review results; decide whether to use the patch
+  UI-->>Developer: Review results and decide whether to use the patch
 ```
 
 The verification route requires explicit approval, checks syntax, reruns the available Semgrep/native rules against original and patched code, and reports whether the targeted finding remains. It does not execute generated code, modify repository files, or establish that a patch is completely secure. Inspect the [AI Fix & Verify sequence diagram](docs/architecture/ai-fix-verify.svg) and [Mermaid source](docs/architecture/ai-fix-verify.mmd).
